@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Vee &#10084;</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg: #fff0f3;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg);
+            background: linear-gradient(-45deg, #fff0f3, #ffccd5, #fff0f3);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .emoji-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.6;
+            color: var(--primary);
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-110vh) translateX(50px); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            height: 500px;
+            z-index: 10;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.2);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hidden { opacity: 0; transform: scale(0.8) rotate(5deg); pointer-events: none; }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--primary); font-size: 3rem; margin: 0; }
+        p { color: #590d22; font-size: 1.05rem; line-height: 1.6; }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            z-index: 20;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        .main-heart {
+            font-size: 70px;
+            cursor: pointer;
+            animation: heartBeat 1.5s infinite;
+            color: var(--primary);
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emoji-bg" id="emoji-container"></div>
+
+<div class="container">
+    <div id="page1" class="page">
+        <div class="main-heart" onclick="nextPage()">&#10084;</div>
+        <h1>Hey Vee...</h1>
+        <p>I put my coding skills to work to make you something special.</p>
+        <button class="btn" onclick="nextPage()">Tap the heart to start</button>
+    </div>
+
+    <div id="page2" class="page hidden">
+        <div style="font-size: 40px; color: #ff4d6d;">&#10024; &#10084; &#10024;</div>
+        <h1>Happy 1 Month!</h1>
+        <p>The last 30 days have been my favorite. I'm so glad we're doing this. You're amazing, Vee.</p>
+        <p><strong>To many more months!</strong></p>
+        <button class="btn" onclick="celebrate()">&#10024; More Magic &#10024;</button>
+    </div>
+</div>
+
+<script>
+    const container = document.getElementById('emoji-container');
+    // We use Unicode symbols here to ensure they display
+    const symbols = ['\u2764', '\u2728', '\u1F496', '\u1F338'];
+
+    function createEmoji() {
+        const emoji = document.createElement('div');
+        emoji.classList.add('floating-emoji');
+        // Fallback to a simple heart if the emoji fails
+        emoji.innerHTML = '&#10084;'; 
+        emoji.style.left = Math.random() * 100 + 'vw';
+        emoji.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        container.appendChild(emoji);
+
+        setTimeout(() => {
+            emoji.remove();
+        }, 6000);
+    }
+
+    setInterval(createEmoji, 500);
+
+    function nextPage() {
+        document.getElementById('page1').classList.add('hidden');
+        document.getElementById('page2').classList.remove('hidden');
+        celebrate();
+    }
+
+    function celebrate() {
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#ff4d6d', '#ff85a1', '#ffffff']
+        });
+    }
+</script>
+
+</body>
+</html>
